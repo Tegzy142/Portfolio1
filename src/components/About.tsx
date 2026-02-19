@@ -25,9 +25,9 @@ export function About() {
                         variants={fadeInUp}
                         className="text-3xl md:text-5xl font-bold leading-tight"
                     >
-                        I’m a frontend developer based in <span className="text-gray-500 line-through decoration-neon-purple/50">Lagos</span> the cloud. I specialize in building motion-driven interfaces that bridge the gap between
+                        I'm a frontend developer based in <span className="text-gray-500 line-through decoration-neon-purple/50">Lagos</span> the cloud. I specialize in building high-performance digital solutions that bridge the gap between
                         <span className="relative inline-block mx-2 text-neon-purple">
-                            corporate clean
+                            strategic business tools
                             <motion.span
                                 initial={{ width: 0 }}
                                 whileInView={{ width: "100%" }}
@@ -35,14 +35,14 @@ export function About() {
                                 className="absolute bottom-0 left-0 h-[2px] bg-neon-purple"
                             />
                         </span>
-                        and creative chaos.
+                        and bespoke custom code.
                     </motion.p>
 
                     <motion.p
                         variants={fadeInUp}
                         className="mt-8 text-xl text-muted-foreground leading-relaxed max-w-2xl"
                     >
-                        With a focus on performance and accessibility, I create digital experiences that don't just look good—they feel right. No fluff, just precision engineering and thoughtful design.
+                        Whether I'm architecting robust e-commerce ecosystems on WordPress or engineering high-fidelity interfaces with Next.js and TypeScript, my goal is the same: building digital experiences that don't just look premium — they drive measurable results.
                     </motion.p>
                 </motion.div>
             </div>

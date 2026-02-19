@@ -3,28 +3,38 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
+import Image from "next/image";
 
 const projects = [
     {
-        title: "Motion-Driven SaaS Dashboard",
-        category: "SaaS • Dashboard",
-        image: "bg-gradient-to-br from-gray-900 to-gray-800", // Placeholder
-        tech: ["Next.js", "Tailwind", "Recharts"],
-        link: "#",
+        title: "Pi's Craft & Fashion",
+        category: "E-COMMERCE • ARTISAN RETAIL",
+        description:
+            "A fully functional e-commerce platform for an artisan fashion brand. Built with WordPress and WooCommerce, featuring product listings, a shopping cart, and secure checkout — designed to give handcrafted goods a premium online presence.",
+        image: "/Pi'sCraftFashion.jpeg",
+        isPhoto: true,
+        tech: ["WordPress", "WooCommerce", "PHP"],
+        link: "https://picraftfashion.byethost14.com/?i=1",
     },
     {
-        title: "Luxury Rental Platform",
-        category: "E-commerce • Real Estate",
-        image: "bg-gradient-to-bl from-blue-900 to-indigo-900", // Placeholder
-        tech: ["React", "Stripe", "Framer Motion"],
-        link: "#",
+        title: "Black Edition: Elite Car Rentals",
+        category: "LUXURY RENTAL • FULL-STACK APP",
+        description:
+            "A sleek, high-end car rental platform with a dark, premium aesthetic. Users can browse luxury vehicles, make bookings, and manage reservations — built with a full-stack React and Supabase architecture for real-time data.",
+        image: "/Luxury Car Rentals.png",
+        isPhoto: true,
+        tech: ["React", "Tailwind CSS", "Supabase"],
+        link: "https://black-edition-rentals.vercel.app/",
     },
     {
-        title: "Interactive Marketing Page",
-        category: "Marketing • WebGL",
-        image: "bg-gradient-to-tr from-purple-900 to-pink-900", // Placeholder
-        tech: ["Three.js", "GSAP", "WebGL"],
-        link: "#",
+        title: "Valentine: A Beautiful Way to Say I Love You",
+        category: "SAAS • PERSONALIZED GIFTING",
+        description:
+            "A personalized gifting SaaS where users create custom Valentine's messages with photo uploads and share a unique link with their loved ones. Integrated with Paystack for payments and Cloudinary for media management.",
+        image: "/Valentines.png",
+        isPhoto: true,
+        tech: ["Next.js", "TypeScript", "Paystack API", "Cloudinary", "Tailwind CSS"],
+        link: "https://valentine-link-d.vercel.app/",
     },
 ];
 
@@ -68,27 +78,62 @@ export function Projects() {
                                 transition={{ duration: 0.8, delay: index * 0.1 }}
                                 className="group relative cursor-pointer"
                             >
-                                {/* Image Placeholder */}
-                                <div className={`w-full aspect-video rounded-xl overflow-hidden ${project.image} relative mb-8 group-hover:scale-[1.02] transition-transform duration-500`}>
-                                    <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500" />
+                                {/* Project Image */}
+                                <a
+                                    href={project.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block"
+                                >
+                                    <div className={`w-full aspect-video rounded-xl overflow-hidden relative mb-6 group-hover:scale-[1.02] transition-transform duration-500 ${!project.isPhoto ? project.image : "bg-zinc-900"}`}>
+                                        {project.isPhoto && (
+                                            <Image
+                                                src={project.image}
+                                                alt={project.title}
+                                                fill
+                                                className="object-cover group-hover:scale-105 transition-transform duration-700"
+                                            />
+                                        )}
+                                        <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500" />
 
-                                    {/* Tech Badges */}
-                                    <div className="absolute bottom-6 left-6 flex gap-2">
-                                        {project.tech.map((t) => (
-                                            <span key={t} className="px-3 py-1 text-xs font-mono bg-black/50 backdrop-blur-md rounded-full text-white border border-white/10">
-                                                {t}
+                                        {/* Tech Badges */}
+                                        <div className="absolute bottom-4 left-4 flex gap-2 flex-wrap">
+                                            {project.tech.map((t) => (
+                                                <span key={t} className="px-3 py-1 text-xs font-mono bg-black/60 backdrop-blur-md rounded-full text-white border border-white/10">
+                                                    {t}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </a>
+
+                                {/* Info Row: Description + Title/Link side by side */}
+                                <div className="flex flex-col sm:flex-row gap-6 border-b border-border pb-8">
+                                    {/* Left: Description */}
+                                    <div className="sm:w-1/2">
+                                        <p className="text-muted-foreground text-sm leading-relaxed">
+                                            {project.description}
+                                        </p>
+                                    </div>
+
+                                    {/* Right: Category, Title, Link */}
+                                    <div className="sm:w-1/2 flex justify-between items-start">
+                                        <div>
+                                            <span className="block text-xs text-neon-purple uppercase tracking-widest mb-2">
+                                                {project.category}
                                             </span>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                <div className="flex justify-between items-start border-b border-border pb-8">
-                                    <div>
-                                        <span className="block text-sm text-neon-purple uppercase tracking-widest mb-2">{project.category}</span>
-                                        <h3 className="text-3xl font-bold group-hover:text-neon-purple transition-colors">{project.title}</h3>
-                                    </div>
-                                    <div className="p-3 rounded-full border border-border group-hover:bg-neon-purple group-hover:border-neon-purple group-hover:text-white transition-all">
-                                        <ArrowUpRight className="w-6 h-6" />
+                                            <h3 className="text-xl font-bold group-hover:text-neon-purple transition-colors leading-snug">
+                                                {project.title}
+                                            </h3>
+                                        </div>
+                                        <a
+                                            href={project.link}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="ml-4 flex-shrink-0 p-3 rounded-full border border-border hover:bg-neon-purple hover:border-neon-purple hover:text-white transition-all"
+                                        >
+                                            <ArrowUpRight className="w-5 h-5" />
+                                        </a>
                                     </div>
                                 </div>
                             </motion.article>

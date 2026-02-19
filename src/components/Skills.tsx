@@ -9,12 +9,12 @@ const skills = [
         items: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
     },
     {
-        category: "Animation",
-        items: ["Framer Motion", "GSAP", "Three.js", "R3F"],
+        category: "Business & E-commerce",
+        items: ["WordPress", "WooCommerce", "Custom CSS", "PHP"],
     },
     {
         category: "Backend & Tools",
-        items: ["Node.js", "PostgreSQL", "Git", "Figma"],
+        items: ["Supabase (Database & Auth)", "Java", "Git/GitHub", "Figma"],
     },
 ];
 
