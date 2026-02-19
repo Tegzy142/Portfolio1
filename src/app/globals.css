@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@plugin "tailwindcss-animate";
 
-@theme inline {
+@custom-variant dark (&:is(.dark *));
+
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  
+  --color-neon-purple: #8B5CF6;
+  --color-dark-bg: #0f0f14;
+  --color-light-bg: #f9fafb;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from { height: 0 }
+    to { height: var(--radix-accordion-content-height) }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height) }
+    to { height: 0 }
   }
 }
 
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+@utility neon-glow {
+  box-shadow: 0 0 10px theme('colors.neon-purple'), 0 0 20px theme('colors.neon-purple');
+}
+
+@utility neon-border {
+  border: 1px solid theme('colors.neon-purple');
+  box-shadow: 0 0 5px theme('colors.neon-purple');
+}
+
+:root {
+  --background: #f9fafb; /* Soft off-white */
+  --foreground: #0f0f14; /* Deep charcoal */
+  --primary: #8B5CF6;
+  --primary-foreground: #ffffff;
+}
+
+.dark {
+  --background: #0f0f14; /* Deep charcoal */
+  --foreground: #ffffff;
+  --primary: #8B5CF6;
+  --primary-foreground: #ffffff;
+}
+
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
